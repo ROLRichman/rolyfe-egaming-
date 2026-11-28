@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "default": "cosmic-heroes",
+  "themes": [
+    {
+      "id": "cosmic-heroes",
+      "name": "Cosmic Heroes",
+      "category": "cartoon",
+      "image": "assets/themes/cosmic-heroes.webp",
+      "accent": "#a855f7",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "dragon-warriors",
+      "name": "Dragon Warriors",
+      "category": "cartoon",
+      "image": "assets/themes/dragon-warriors.webp",
+      "accent": "#f97316",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "kemet-guardians",
+      "name": "Kemet Guardians",
+      "category": "cartoon",
+      "image": "assets/themes/kemet-guardians.webp",
+      "accent": "#eab308",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "streetball-legends",
+      "name": "Streetball Legends",
+      "category": "cartoon",
+      "image": "assets/themes/streetball-legends.webp",
+      "accent": "#fb923c",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "comic-legends",
+      "name": "Comic Legends",
+      "category": "cartoon",
+      "image": "assets/themes/comic-legends.webp",
+      "accent": "#facc15",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "jungle-kingdom",
+      "name": "Jungle Kingdom",
+      "category": "cartoon",
+      "image": "assets/themes/jungle-kingdom.webp",
+      "accent": "#a3e635",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "cosmic-horizon",
+      "name": "Cosmic Horizon",
+      "category": "cinematic",
+      "image": "assets/themes/cosmic-horizon.webp",
+      "accent": "#60a5fa",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "crystal-empire",
+      "name": "Crystal Empire",
+      "category": "cinematic",
+      "image": "assets/themes/crystal-empire.webp",
+      "accent": "#fbbf24",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "championship-arena",
+      "name": "Championship Arena",
+      "category": "cinematic",
+      "image": "assets/themes/championship-arena.webp",
+      "accent": "#f43f5e",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "tropical-arcade",
+      "name": "Tropical Arcade",
+      "category": "cinematic",
+      "image": "assets/themes/tropical-arcade.webp",
+      "accent": "#fb7185",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "cyber-city",
+      "name": "Cyber City",
+      "category": "cinematic",
+      "image": "assets/themes/cyber-city.webp",
+      "accent": "#22d3ee",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "orbital-arcade",
+      "name": "Orbital Arcade",
+      "category": "cinematic",
+      "image": "assets/themes/orbital-arcade.webp",
+      "accent": "#e879f9",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "purple-dimension",
+      "name": "Purple Dimension",
+      "category": "cinematic",
+      "image": "assets/themes/purple-dimension.webp",
+      "accent": "#c084fc",
+      "width": 1672,
+      "height": 940
+    },
+    {
+      "id": "esports-command",
+      "name": "Esports Command",
+      "category": "cinematic",
+      "image": "assets/themes/esports-command.webp",
+      "accent": "#38bdf8",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "sky-island",
+      "name": "Sky Island",
+      "category": "cinematic",
+      "image": "assets/themes/sky-island.webp",
+      "accent": "#a78bfa",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "midnight-racer",
+      "name": "Midnight Racer",
+      "category": "cinematic",
+      "image": "assets/themes/midnight-racer.webp",
+      "accent": "#ec4899",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "neon-gateway",
+      "name": "Neon Gateway",
+      "category": "cinematic",
+      "image": "assets/themes/neon-gateway.webp",
+      "accent": "#22d3ee",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "gaming-metropolis",
+      "name": "Gaming Metropolis",
+      "category": "cinematic",
+      "image": "assets/themes/gaming-metropolis.webp",
+      "accent": "#818cf8",
+      "width": 1672,
+      "height": 941
+    }
+  ]
+}
