@@ -1,0 +1,2 @@
+/* eMGaming game-room control separation */
+#rolRadioRoot{left:8px!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}#rolRadioPanel{left:0!important;right:auto!important;max-height:min(65dvh,600px)!important}body{padding-bottom:75px}canvas{touch-action:none}button[id]{-webkit-tap-highlight-color:transparent} @media(max-height:430px) and (orientation:landscape){#rolRadioPanel{max-height:65dvh!important}}
