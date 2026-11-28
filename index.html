@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110e">
+<meta name="description" content="eMGaming — the gaming universe powered by RO’Lyfe.">
+<title>eMGaming™ | The Gaming Universe</title>
+<style>
+:root{color-scheme:dark;--bg:#07110e;--panel:#101d18;--panel2:#14251d;--line:#294438;--text:#f3faf5;--muted:#a4b8ac;--green:#25d879;--orange:#ff9b45;--gold:#ffd166;--blue:#69b8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 70% -10%,#1b4b35 0,transparent 42%),linear-gradient(160deg,#07110e,#050a08 75%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,4vw,44px);background:#07110eea;border-bottom:1px solid #294438;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em}.brandmark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--green),#126a40);color:#041109;font-size:15px;box-shadow:0 0 24px #25d87933}
+.nav{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:.9rem}.nav a:hover{color:var(--green)}
+.menu{display:none;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:8px 11px}.tools{display:flex;align-items:center;gap:8px}.tools select,.tools button{min-height:38px;border:1px solid var(--line);border-radius:10px;background:#101d18;color:var(--text);padding:7px 10px}.tools button[aria-pressed="true"]{border-color:var(--orange);color:var(--orange)}
+main{width:100%;max-width:1440px;margin:auto;padding:clamp(14px,3vw,34px)}
+.hero{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;border:1px solid #31533f;border-radius:26px;padding:clamp(25px,6vw,68px);background:linear-gradient(115deg,#12291e 0%,#0c1a14 60%,#111c18 100%);box-shadow:0 24px 70px #0006}
+.hero:after{content:"🎮";position:absolute;right:5%;bottom:-40px;font-size:clamp(9rem,25vw,19rem);opacity:.09;transform:rotate(-12deg);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:760px}.eyebrow{color:var(--green);font-size:.76rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,7vw,5.8rem);line-height:.98;letter-spacing:-.055em;margin:14px 0}.hero p{max-width:650px;color:#b6c9bd;font-size:clamp(1rem,2vw,1.15rem)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;font-weight:850;border:1px solid var(--line);background:#172a20}.button.primary{background:var(--green);border-color:var(--green);color:#06130b}.button:hover{filter:brightness(1.1)}
+.section{margin-top:36px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.sectionhead h2{font-size:clamp(1.4rem,3vw,2rem);margin:0;letter-spacing:-.03em}.sectionhead p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.game{grid-column:span 4;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:260px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel2),var(--panel));transition:transform .18s,border-color .18s}
+.game:hover{transform:translateY(-3px);border-color:#4c8463}
+.game.featured{grid-column:span 6;min-height:320px;border-color:#a65f2e;background:radial-gradient(circle at 100% 0,#713e20 0,transparent 45%),linear-gradient(145deg,#1c2b20,#111a15)}
+.gameicon{font-size:2.7rem;line-height:1}.tag{align-self:flex-start;margin-top:14px;padding:5px 9px;border-radius:999px;background:#183a27;color:#8cf2b4;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.tag.orange{background:#422817;color:#ffc18a}.tag.soon{background:#26302a;color:#c0cec5}
+.game h3{margin:12px 0 6px;font-size:1.45rem}.game p{margin:0;color:var(--muted);max-width:48ch;line-height:1.55}.gamefoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:20px;font-weight:850;color:var(--green)}.game.featured .gamefoot{color:#ffb276}.game.disabled{opacity:.84}.game.disabled .gamefoot{color:#8ea195}
+.smallnote{font-size:.82rem;color:var(--muted)}.airoom{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;padding:clamp(20px,4vw,34px);border:1px solid #86552f;border-radius:22px;background:radial-gradient(circle at 100% 0,#63391f 0,transparent 48%),linear-gradient(140deg,#1b2b20,#101914)}.airoom h2{margin:8px 0;font-size:clamp(1.5rem,3vw,2.2rem)}.airoom p{color:#c0cfc4;line-height:1.6}.aipanel{padding:18px;border:1px solid #65452d;border-radius:16px;background:#0b1510}.aipanel label{display:block;margin:10px 0 6px;color:#d5e1d8;font-size:.86rem}.aipanel select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:#101d18;color:var(--text);padding:8px}.aihint{font-size:.8rem;color:#b4c2b8}.soundnote{font-size:.78rem;color:#ffbd87;margin-top:10px}
+.utility{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.utility a{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#101d18}.utility a:hover{border-color:var(--blue)}.utilityicon{font-size:1.8rem}.utility strong{display:block}.utility span{color:var(--muted);font-size:.85rem}
+.platform{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:18px;border:1px solid var(--line);border-radius:16px;background:#0d1913}.feature b{display:block;margin-bottom:5px}.feature p{margin:0;color:var(--muted);font-size:.9rem}
+footer{padding:34px 12px 18px;text-align:center;color:#82988a;font-size:.88rem}
+.drawerback{position:fixed;inset:0;z-index:30;background:#0009;opacity:0;pointer-events:none;transition:.2s}.drawer{position:absolute;top:0;right:0;width:min(82vw,340px);height:100%;padding:26px;background:#0c1912;border-left:1px solid var(--line);transform:translateX(100%);transition:.25s}.drawerback.open{opacity:1;pointer-events:auto}.drawerback.open .drawer{transform:translateX(0)}.drawer a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+@media(max-width:900px){.game{grid-column:span 6}.game.featured{grid-column:span 12}.utility{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topbar{padding:10px 13px}.nav{display:none}.menu{display:block}main{padding:12px}.hero{min-height:350px;border-radius:20px;padding:26px 20px}.hero:after{right:-5%;bottom:-16px;font-size:9rem}.grid{gap:11px}.game,.game.featured{grid-column:span 12;min-height:225px;padding:19px}.game.featured{min-height:270px}.utility{grid-template-columns:1fr}.platform{grid-template-columns:1fr}.section{margin-top:28px}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+  <link rel="stylesheet" href="rol-engine-identity.css?v=20261113-1">
+<style id="rol-gaming-landscape-layout">
+/* Landscape phone and short-tablet layout: use the full width, shorten the
+   hero, and prevent the game library from looking like a narrow portrait page. */
+@media screen and (orientation:landscape) and (max-height:620px) {
+  main { padding:10px clamp(12px,2vw,24px) 20px; }
+  .hero.rol-engine-hero {
+    min-height:min(70dvh,255px);
+    padding:18px clamp(18px,3vw,40px);
+    border-radius:20px;
+  }
+  .rol-engine-hero[data-rol-engine="gaming"] .hero-copy { max-width:58%; }
+  .rol-engine-hero[data-rol-engine="gaming"] .rol-engine-visual {
+    left:auto; right:1.5%; top:4%; width:42%; height:92%; opacity:.78;
+  }
+  .hero h1 { font-size:clamp(2rem,5vw,3.5rem); margin:8px 0; }
+  .hero p {
+    max-width:560px;
+    font-size:.91rem;
+    line-height:1.4;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+  }
+  .hero-actions { gap:8px; margin-top:13px; }
+  .section { margin-top:23px; }
+  .sectionhead { margin-bottom:10px; }
+  .grid { gap:12px; }
+  .game { min-height:205px; padding:16px; }
+  .game.featured { grid-column:span 6; min-height:225px; }
+  .game h3 { font-size:1.22rem; }
+  .game p { font-size:.88rem; }
+  .airoom { grid-template-columns:1.1fr .9fr; gap:12px; }
+  .aipanel { padding:13px; }
+  .utility,.platform { gap:10px; }
+}
+</style>
+<link rel="stylesheet" href="./emgaming-themes.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="eMGaming home"><span class="brandmark">eM</span><span>eM<span style="color:var(--green)">GAMING</span>™</span></a>
+  <nav class="nav" aria-label="Main navigation"><a href="#games" data-i18n="navGames">Games</a><a href="#extras" data-i18n="navMore">More from RO'Lyfe</a><a href="#systems" data-i18n="navPlatform">Platform</a><a href="#ai">AI Arena</a></nav>
+  <div class="tools"><label class="smallnote" for="languageSelect">Language</label><select id="languageSelect" aria-label="Choose language"><option value="en">English</option><option value="ht">Kreyòl</option><option value="es">Español</option><option value="fr">Français</option></select><button id="soundToggle" type="button" aria-pressed="false">🔇 Sound</button><button class="menu" id="menuBtn" type="button" aria-expanded="false">☰ Menu</button></div>
+</header>
+<div class="drawerback" id="drawerBack"><nav class="drawer" aria-label="Mobile navigation"><button class="menu" id="closeMenu" type="button">✕ Close</button><a href="#games">Game Library</a><a href="#extras">More from RO'Lyfe</a><a href="#systems">Platform Systems</a><a href="#ai">AI Arena</a></nav></div>
+<main>
+<header class="hero rol-engine-hero" data-rol-engine="gaming"><div class="rol-engine-visual" aria-hidden="true"><span class="rol-visual-halo"></span><span class="rol-visual-ring"></span><span class="rol-visual-ring ring-two"></span><span class="rol-visual-core" data-mark="✦"></span><span class="rol-visual-signal"></span><span class="rol-visual-caption">PLAY · COMPETE · CREATE</span></div>
+  <div class="hero-copy">
+    <div class="eyebrow" data-i18n="eyebrow">Play • Compete • Think • Build</div>
+    <h1 data-i18n="heroTitle">Your next move<br>starts here.</h1>
+    <p>Welcome to eMGaming — beyond the game, enter the universe. Powered by RO’Lyfe. Pick a table, challenge yourself and build your level.</p>
+    <div class="hero-actions"><a class="button primary" href="#games">Explore the games ↓</a><a class="button" href="./games/pool/">Play RO'Lyfe Pool 🎱</a></div>
+  </div>
+<button class="rol-motion-toggle" type="button" data-rol-motion-toggle aria-pressed="false">Pause motion</button>
+</header>
+<details class="em-theme" open><summary>🎨 eMGaming Theme Studio</summary><div class="em-theme-tools"><label>Artwork world<select id="emThemeSelect"><option value="standard">Original RO’Lyfe</option></select></label><label>Background brightness<input id="emThemeShade" type="range" min="25" max="100" value="52"></label><button id="emThemeReset" type="button">Restore original</button></div><img id="emThemePreview" alt="" hidden><p id="emThemeStatus" role="status">Loading artwork library…</p></details>
+<section class="section" id="games">
+  <div class="sectionhead"><div><h2 data-i18n="libraryTitle">🎮 Game Library</h2><p>Start with a game that's ready. More rooms are being prepared.</p></div><span class="smallnote">RO'Lyfe Gaming™</span></div>
+  <div class="grid">
+    <a class="game featured" href="./games/pool/">
+      <div class="gameicon">🎱</div><span class="tag orange">Pool • Ready to play</span><h3>RO'Lyfe Pool™</h3>
+      <p>Rack 'em up. Play 8-Ball, 9-Ball or Practice. Challenge the AI, play head-to-head, adjust your shot power and choose your table theme.</p>
+      <div class="gamefoot"><span>ENTER THE TABLE</span><span>→</span></div>
+    </a>
+    <a class="game" href="./games/orbital-blitz/">
+      <div class="gameicon">🌌</div><span class="tag orange">Arcade · Playable</span><h3>RO’Lyfe Orbital Blitz™</h3>
+      <p>Guide the pulse-core, fire glowing energy shots, clear bouncing orbs, and survive escalating waves. Touch controls, sound toggle, score and local best run.</p>
+      <div class="gamefoot"><span>ENTER ORBITAL BLITZ</span><span>→</span></div>
+    </a>
+    <a class="game" href="./games/ping-pong/">
+      <div class="gameicon">🏓</div><span class="tag orange">Sports arcade · Playable</span><h3>RO’Lyfe Ping Pong™</h3>
+      <p>Play against the Atlas paddle opponent or switch to two-player keyboard mode. Drag your paddle on mobile, build rallies, and race to seven.</p>
+      <div class="gamefoot"><span>ENTER PING PONG</span><span>→</span></div>
+    </a>
+    <a class="game" href="./games/block-breaker/"><div class="gameicon">🧱</div><span class="tag orange">Arcade · Playable</span><h3>RO’Lyfe Block Breaker™</h3><p>Trap the ball in the block field, break reinforced walls, collect bonus shields and special weapons, and face red-flash boss levels.</p><div class="gamefoot"><span>BREAK THE GRID</span><span>→</span></div></a>
+    <a class="game" href="./games/pinball/"><div class="gameicon">🎯</div><span class="tag orange">Arcade · Playable</span><h3>RO’Lyfe Pinball™</h3><p>Launch the ball, light the bumpers, work the flippers, and chase your best score with touch and keyboard controls.</p><div class="gamefoot"><span>ENTER PINBALL</span><span>→</span></div></a>
+    <a class="game" href="./games/golf-quest/"><div class="gameicon">⛳</div><span class="tag orange">Sports arcade · Playable</span><h3>RO’Lyfe Golf Quest™</h3><p>Power your shot across bridges, ridges and sticky landing pads. Find the flag and hole in as few strokes as possible.</p><div class="gamefoot"><span>PLAY GOLF QUEST</span><span>→</span></div></a>
+    <a class="game" href="./games/stick-fighter/"><div class="gameicon">🥊</div><span class="tag orange">Combat prototype · Playable</span><h3>RO’Lyfe Stick Fighter™</h3><p>Test the first stick-figure fighting room. Move, jump, punch, kick and guard against Atlas in a clean arcade sparring match.</p><div class="gamefoot"><span>ENTER THE ARENA</span><span>→</span></div></a>
+    <article class="game disabled"><div class="gameicon">♟️</div><span class="tag soon">In development</span><h3>Chess</h3><p>A thoughtful strategy room with classic play and opponent options is being prepared.</p><div class="gamefoot"><span>COMING SOON</span><span>♟</span></div></article>
+    <article class="game disabled"><div class="gameicon">🔴</div><span class="tag soon">In development</span><h3>Checkers</h3><p>Classic board play, captures and king moves are on the game-room roadmap.</p><div class="gamefoot"><span>COMING SOON</span><span>◉</span></div></article>
+    <article class="game disabled"><div class="gameicon">🟡</div><span class="tag soon">In development</span><h3>Connect Four</h3><p>Line up four, plan ahead and outplay your opponent when this room opens.</p><div class="gamefoot"><span>COMING SOON</span><span>◉</span></div></article>
+    <article class="game disabled"><div class="gameicon">⭕</div><span class="tag soon">In development</span><h3>Tic-Tac-Toe</h3><p>A quick-match classic with room for solo practice and head-to-head play.</p><div class="gamefoot"><span>COMING SOON</span><span>◉</span></div></article>
+    <article class="game disabled"><div class="gameicon">🏦</div><span class="tag soon">In development</span><h3>Monopoly</h3><p>Property, money and strategic decisions — a boardroom-style game in the works.</p><div class="gamefoot"><span>COMING SOON</span><span>◉</span></div></article>
+    <article class="game disabled"><div class="gameicon">🁫</div><span class="tag soon">In development</span><h3>Dominoes</h3><p>A classic tile game planned for the RO'Lyfe game library.</p><div class="gamefoot"><span>COMING SOON</span><span>◉</span></div></article>
+  </div>
+</section>
+
+<section class="section" id="ai"><div class="airoom"><div><div class="eyebrow">RO’LYFE INTELLIGENCE</div><h2>🧠 Meet your AI opponent.</h2><p>Challenge the Pool opponent, take on the Atlas paddle AI in Ping Pong, use tactical guidance in Orbital Blitz, and try Block Breaker, Pinball, Golf Quest and Stick Fighter. Atlas is the planned cross-game companion; each room currently uses its own local opponent logic or in-game tips.</p><div class="hero-actions"><a class="button primary" id="challengePoolLink" href="./games/pool/?fromHub=1&amp;aiLevel=3">Challenge the AI 🎱</a></div><p class="aihint">Pool AI · Ping Pong Atlas paddle AI · Orbital Blitz tactical tips · Arcade prototypes · Cross-game Atlas companion integration planned</p></div><div class="aipanel"><strong>Set your challenge</strong><label for="aiLevel">AI difficulty</label><select id="aiLevel"><option value="1">1 · START-UP — Beginner</option><option value="2">2 · START-UP+ — Casual</option><option value="3" selected>3 · INVESTOR — Skilled</option><option value="4">4 · INVESTOR+ — Advanced</option><option value="5">5 · 7FIGURES — Expert</option></select><label for="aiStyle">Opponent personality · COMING SOON</label><select id="aiStyle" disabled title="Personality presets are not connected yet"><option>Balanced Strategist</option><option>Patient Planner</option><option>Aggressive Challenger</option><option>Unpredictable</option></select><p class="aihint">Your selected difficulty transfers into Pool and opens Player vs AI. Personality presets are planned; Pool currently uses its own game-specific opponent logic.</p><div class="soundnote">🟠 Sound effects are optional. Use the sound control above to mute or enable hub feedback.</div></div></div></section>
+<section class="section" id="extras">
+  <div class="sectionhead"><div><h2>🧭 More from RO'Lyfe</h2><p>Keep the gaming hub connected without mixing separate products together.</p></div></div>
+  <div class="utility">
+    <a href="https://rolrichman.github.io/ROlyfe-Trading-Calculator-Pro/"><span class="utilityicon">📈</span><span><strong>Trading Calculator Pro</strong><span>Trading tools and Chart Wars live in their own app</span></span></a>
+  </div>
+</section>
+
+<section class="section" id="systems">
+  <div class="sectionhead"><div><h2 data-i18n="systemsTitle">⚙️ Built to grow</h2><p>A shared foundation helps each game feel part of one family.</p></div></div>
+  <div class="platform">
+    <div class="feature"><b>🎨 Themes</b><p>Distinct looks and table styles for a more personal game experience.</p></div>
+    <div class="feature"><b>🔊 Audio</b><p>Sound controls and game feedback, with player choice at the center.</p></div>
+    <div class="feature"><b>🧠 AI & Game Logic</b><p>Room-specific rules and opponent behavior, built without blending separate apps.</p></div>
+  </div>
+</section>
+<footer>eMGaming™ · Beyond the Game. Enter the Universe.<br><span>Part of the RO'Lyfe ecosystem.</span></footer>
+</main>
+<script>
+(function(){
+ const back=document.getElementById('drawerBack'),open=document.getElementById('menuBtn'),close=document.getElementById('closeMenu');
+ function setOpen(value){back.classList.toggle('open',value);open.setAttribute('aria-expanded',String(value));document.body.style.overflow=value?'hidden':''}
+ open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));
+ back.addEventListener('click',e=>{if(e.target===back||e.target.tagName==='A')setOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+ const translations={
+ en:{navGames:'Games',navMore:'More from RO’Lyfe',navPlatform:'Platform',eyebrow:'Play • Compete • Think • Build',heroTitle:'Your next move<br>starts here.',libraryTitle:'🎮 Game Library',systemsTitle:'⚙️ Built to grow'},
+ ht:{navGames:'Jwèt',navMore:'Plis nan RO’Lyfe',navPlatform:'Platfòm',eyebrow:'Jwe • Konpetisyon • Reflechi • Avanse',heroTitle:'Pwochen mouvman ou<br>kòmanse la.',libraryTitle:'🎮 Bibliyotèk jwèt',systemsTitle:'⚙️ Yon platfòm k ap grandi'},
+ es:{navGames:'Juegos',navMore:'Más de RO’Lyfe',navPlatform:'Plataforma',eyebrow:'Juega • Compite • Piensa • Crece',heroTitle:'Tu próximo movimiento<br>comienza aquí.',libraryTitle:'🎮 Biblioteca de juegos',systemsTitle:'⚙️ Diseñado para crecer'},
+ fr:{navGames:'Jeux',navMore:'Plus de RO’Lyfe',navPlatform:'Plateforme',eyebrow:'Jouer • Rivaliser • Réfléchir • Progresser',heroTitle:'Votre prochain coup<br>commence ici.',libraryTitle:'🎮 Bibliothèque de jeux',systemsTitle:'⚙️ Conçu pour évoluer'}
+ };
+ const lang=document.getElementById('languageSelect');
+ function applyLanguage(code){const dict=translations[code]||translations.en;document.documentElement.lang=code;document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.innerHTML=dict[key]});}
+ lang.addEventListener('change',()=>applyLanguage(lang.value));
+ const aiLevel=document.getElementById('aiLevel');
+ const challengePoolLink=document.getElementById('challengePoolLink');
+ function syncPoolChallenge(){
+   if(!aiLevel||!challengePoolLink)return;
+   const level=Math.max(1,Math.min(5,Number(aiLevel.value)||3));
+   challengePoolLink.href='./games/pool/?fromHub=1&aiLevel='+encodeURIComponent(String(level));
+   try{localStorage.setItem('rolyfe_gaming_ai_level',String(level));}catch(e){}
+ }
+ if(aiLevel){
+   try{
+     const saved=Number(localStorage.getItem('rolyfe_gaming_ai_level')||0);
+     if(saved>=1&&saved<=5)aiLevel.value=String(saved);
+   }catch(e){}
+   aiLevel.addEventListener('change',syncPoolChallenge);
+   syncPoolChallenge();
+ }
+ const sound=document.getElementById('soundToggle');let audio=null,enabled=false;
+ sound.addEventListener('click',()=>{enabled=!enabled;sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?'🔊 Sound':'🔇 Sound';if(enabled){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.frequency.value=660;gain.gain.value=.035;osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.09)}catch(e){}}});
+})();
+</script>
+<script src="./shared/arcade-controls.js"></script>
+<script src="./shared/radio-player.js"></script>
+<script>(()=>{const root=document.documentElement;document.querySelectorAll('[data-rol-motion-toggle]').forEach(button=>button.addEventListener('click',()=>{const paused=root.classList.toggle('rol-motion-paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Resume motion':'Pause motion';}));})();</script>
+<script src="https://rolrichman.github.io/rolyfe-personal-trading-desk/shared/rolyfe-global-tools.js?v=20261115-5" defer></script>
+<script src="./rol-access-gateway.js?v=20261119-2"></script>
+<script src="./emgaming-themes.js" defer></script>
+</body>
+</html>
