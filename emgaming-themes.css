@@ -17,3 +17,5 @@ html.em-art .button.primary{color:#090b13}
 #emThemeStatus{font-size:.85rem;color:#d1d5e5}
 @media(max-width:600px){.topbar{flex-wrap:wrap}.tools{flex-wrap:wrap;max-width:100%}.em-theme-tools label{flex:1 1 130px}.em-theme-tools select{width:100%}html.em-art .hero.rol-engine-hero{background-position:center!important;min-height:340px}.hero-copy{max-width:100%!important}}
 @media screen and (orientation:landscape) and (max-height:620px){html.em-art .hero.rol-engine-hero{min-height:240px}}
+
+#emThemeQuick{max-width:180px;min-width:0;border-color:var(--green);font-weight:700}#emThemeNext{white-space:nowrap;border-color:var(--green)}.topbar{flex-wrap:wrap}.topbar .tools{flex-wrap:wrap;min-width:0}.topbar .nav{flex-wrap:wrap}.topbar .tools>*{max-width:100%}html.em-art .hero.rol-engine-hero{background:linear-gradient(110deg,rgba(8,11,19,clamp(.48,var(--em-shade,.48),.9)),rgba(8,11,19,var(--em-shade,.48))),var(--em-bg) center/cover no-repeat!important}@media(max-width:600px){#emThemeQuick{max-width:145px}.topbar .tools{width:100%}.topbar{gap:6px}.topbar .tools select,.topbar .tools button{min-height:40px;padding:6px 8px;font-size:.85rem}}
